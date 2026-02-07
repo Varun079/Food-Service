@@ -1,0 +1,30 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.iml
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Frontend
+Food-Service-Frontend/node_modules/
+Food-Service-Frontend/dist/
+Food-Service-Frontend/.env.local
+Food-Service-Frontend/.env.development.local
+Food-Service-Frontend/.env.test.local
+Food-Service-Frontend/.env.production.local
+
+# Backend
+Food-Service-Backend/target/
+Food-Service-Backend/mvnw
+Food-Service-Backend/mvnw.cmd
+Food-Service-Backend/.mvn/
+Food-Service-Backend/HELP.md

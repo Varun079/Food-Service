@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+    --animate-shimmer: shimmer 2.5s infinite;
+    --animate-ping: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+    @keyframes shimmer {
+        100% {
+            transform: translateX(150%) skewX(-12deg);
+        }
+    }
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+    color: #fff;
+}
+
+/* Scrollbar hiding for sleek look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}

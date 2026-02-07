@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: food-service-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "Varun@2004"
+      MYSQL_DATABASE: "bean_and_brew"
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./Food-Service-Backend
+    container_name: food-service-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql-db:3306/bean_and_brew?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
+      SPRING_DATASOURCE_USERNAME: "root"
+      SPRING_DATASOURCE_PASSWORD: "Varun@2004"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
+    depends_on:
+      - mysql-db
+    networks:
+      - food-service-net
+
+  frontend:
+    build: ./Food-Service-Frontend
+    container_name: food-service-frontend
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - food-service-net
+
+volumes:
+  db_data:
+
+
+networks:
+  food-service-net:
+    driver: bridge
